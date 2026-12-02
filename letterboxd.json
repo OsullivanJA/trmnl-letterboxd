@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "total_year": 46,
+  "total_year": 47,
   "max_monthly": 8,
   "months": [
     {
@@ -60,11 +60,15 @@
     },
     {
       "label": "Dec",
-      "count": 0,
-      "height_pct": 0
+      "count": 1,
+      "height_pct": 13
     }
   ],
   "recent_films": [
+    {
+      "title": "Dune: Part Two",
+      "rating": ""
+    },
     {
       "title": "Trap",
       "rating": ""
@@ -80,11 +84,7 @@
     {
       "title": "Obsession",
       "rating": ""
-    },
-    {
-      "title": "Resident Evil",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-01T16:46:52.582Z"
+  "updated_at": "2026-12-02T22:10:48.998Z"
 }
