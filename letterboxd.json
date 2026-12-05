@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "total_year": 47,
+  "total_year": 48,
   "max_monthly": 8,
   "months": [
     {
@@ -60,11 +60,15 @@
     },
     {
       "label": "Dec",
-      "count": 1,
-      "height_pct": 13
+      "count": 2,
+      "height_pct": 25
     }
   ],
   "recent_films": [
+    {
+      "title": "Arrival",
+      "rating": ""
+    },
     {
       "title": "Dune: Part Two",
       "rating": ""
@@ -80,11 +84,7 @@
     {
       "title": "Ready or Not 2: Here I Come",
       "rating": ""
-    },
-    {
-      "title": "Obsession",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-04T01:33:42.588Z"
+  "updated_at": "2026-12-05T08:35:13.153Z"
 }
