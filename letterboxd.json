@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "total_year": 48,
+  "total_year": 49,
   "max_monthly": 8,
   "months": [
     {
@@ -60,11 +60,15 @@
     },
     {
       "label": "Dec",
-      "count": 2,
-      "height_pct": 25
+      "count": 3,
+      "height_pct": 38
     }
   ],
   "recent_films": [
+    {
+      "title": "Lake Mungo",
+      "rating": ""
+    },
     {
       "title": "Arrival",
       "rating": ""
@@ -80,11 +84,7 @@
     {
       "title": "Crime 101",
       "rating": ""
-    },
-    {
-      "title": "Ready or Not 2: Here I Come",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-09T12:06:41.650Z"
+  "updated_at": "2026-12-10T14:54:14.344Z"
 }
