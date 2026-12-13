@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "total_year": 49,
+  "total_year": 50,
   "max_monthly": 8,
   "months": [
     {
@@ -60,11 +60,15 @@
     },
     {
       "label": "Dec",
-      "count": 3,
-      "height_pct": 38
+      "count": 4,
+      "height_pct": 50
     }
   ],
   "recent_films": [
+    {
+      "title": "Lars and the Real Girl",
+      "rating": ""
+    },
     {
       "title": "Lake Mungo",
       "rating": ""
@@ -80,11 +84,7 @@
     {
       "title": "Trap",
       "rating": ""
-    },
-    {
-      "title": "Crime 101",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-12T15:09:52.651Z"
+  "updated_at": "2026-12-13T13:57:48.106Z"
 }
