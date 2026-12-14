@@ -15,8 +15,8 @@
     },
     {
       "label": "Mar",
-      "count": 5,
-      "height_pct": 63
+      "count": 4,
+      "height_pct": 50
     },
     {
       "label": "Apr",
@@ -60,11 +60,15 @@
     },
     {
       "label": "Dec",
-      "count": 4,
-      "height_pct": 50
+      "count": 5,
+      "height_pct": 63
     }
   ],
   "recent_films": [
+    {
+      "title": "Super Troopers 3",
+      "rating": ""
+    },
     {
       "title": "Lars and the Real Girl",
       "rating": ""
@@ -80,11 +84,7 @@
     {
       "title": "Dune: Part Two",
       "rating": ""
-    },
-    {
-      "title": "Trap",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-13T13:57:48.106Z"
+  "updated_at": "2026-12-14T14:59:36.954Z"
 }
