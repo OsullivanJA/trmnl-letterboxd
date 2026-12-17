@@ -1,70 +1,74 @@
 {
   "year": 2026,
-  "total_year": 50,
-  "max_monthly": 8,
+  "total_year": 10,
+  "max_monthly": 6,
   "months": [
     {
       "label": "Jan",
-      "count": 8,
-      "height_pct": 100
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Feb",
-      "count": 4,
-      "height_pct": 50
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Mar",
-      "count": 4,
-      "height_pct": 50
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Apr",
-      "count": 5,
-      "height_pct": 63
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "May",
-      "count": 7,
-      "height_pct": 88
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Jun",
-      "count": 5,
-      "height_pct": 63
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Jul",
-      "count": 3,
-      "height_pct": 38
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Aug",
-      "count": 2,
-      "height_pct": 25
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Sep",
-      "count": 1,
-      "height_pct": 13
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Oct",
-      "count": 3,
-      "height_pct": 38
+      "count": 1,
+      "height_pct": 17
     },
     {
       "label": "Nov",
       "count": 3,
-      "height_pct": 38
+      "height_pct": 50
     },
     {
       "label": "Dec",
-      "count": 5,
-      "height_pct": 63
+      "count": 6,
+      "height_pct": 100
     }
   ],
   "recent_films": [
+    {
+      "title": "Perfume: The Story of a Murderer",
+      "rating": ""
+    },
     {
       "title": "Super Troopers 3",
       "rating": ""
@@ -80,11 +84,7 @@
     {
       "title": "Arrival",
       "rating": ""
-    },
-    {
-      "title": "Dune: Part Two",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-16T11:57:53.900Z"
+  "updated_at": "2026-12-17T06:44:15.930Z"
 }
