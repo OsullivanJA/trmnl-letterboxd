@@ -33,6 +33,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore: update Letterboxd diary data'
-          file_pattern: |
-            letterboxd.json
-            letterboxd-history.json
+          file_pattern: 'letterboxd.json letterboxd-history.json'
