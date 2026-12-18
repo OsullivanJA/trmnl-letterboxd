@@ -3,7 +3,7 @@ name: Update Letterboxd Data
 on:
   schedule:
     # Runs daily at 06:00 UTC — adjust the cron expression as needed
-    - cron: '0 1 * * *'
+    - cron: '0 6 * * *'
   workflow_dispatch: # Allow a manual run from the Actions tab
 
 jobs:
@@ -33,4 +33,6 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore: update Letterboxd diary data'
-          file_pattern: letterboxd.json
+          file_pattern: |
+            letterboxd.json
+            letterboxd-history.json
