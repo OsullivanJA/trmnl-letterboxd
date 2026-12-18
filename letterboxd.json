@@ -1,67 +1,67 @@
 {
   "year": 2026,
-  "total_year": 10,
-  "max_monthly": 6,
+  "total_year": 52,
+  "max_monthly": 8,
   "months": [
     {
       "label": "Jan",
-      "count": 0,
-      "height_pct": 0
+      "count": 8,
+      "height_pct": 100
     },
     {
       "label": "Feb",
-      "count": 0,
-      "height_pct": 0
+      "count": 4,
+      "height_pct": 50
     },
     {
       "label": "Mar",
-      "count": 0,
-      "height_pct": 0
+      "count": 5,
+      "height_pct": 63
     },
     {
       "label": "Apr",
-      "count": 0,
-      "height_pct": 0
+      "count": 5,
+      "height_pct": 63
     },
     {
       "label": "May",
-      "count": 0,
-      "height_pct": 0
+      "count": 7,
+      "height_pct": 88
     },
     {
       "label": "Jun",
-      "count": 0,
-      "height_pct": 0
+      "count": 5,
+      "height_pct": 63
     },
     {
       "label": "Jul",
-      "count": 0,
-      "height_pct": 0
+      "count": 3,
+      "height_pct": 38
     },
     {
       "label": "Aug",
-      "count": 0,
-      "height_pct": 0
+      "count": 2,
+      "height_pct": 25
     },
     {
       "label": "Sep",
-      "count": 0,
-      "height_pct": 0
+      "count": 1,
+      "height_pct": 13
     },
     {
       "label": "Oct",
-      "count": 1,
-      "height_pct": 17
+      "count": 3,
+      "height_pct": 38
     },
     {
       "label": "Nov",
       "count": 3,
-      "height_pct": 50
+      "height_pct": 38
     },
     {
       "label": "Dec",
       "count": 6,
-      "height_pct": 100
+      "height_pct": 75
     }
   ],
   "recent_films": [
@@ -86,5 +86,5 @@
       "rating": ""
     }
   ],
-  "updated_at": "2026-12-18T16:10:21.078Z"
+  "updated_at": "2026-12-18T16:19:44.623Z"
 }
