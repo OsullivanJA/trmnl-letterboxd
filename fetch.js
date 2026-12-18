@@ -35,6 +35,10 @@ const MONTH_LABELS = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
+const WEEKDAY_LABELS = [
+  'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
+];
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
 
@@ -175,6 +179,40 @@ function readHistory(filename, username) {
   return history.films;
 }
 
+function buildRecords(yearFilms, monthlyCounts) {
+  const dayNumbers = [...new Set(yearFilms.map(film => film.date))]
+    .sort()
+    .map(date => Date.parse(`${date}T00:00:00Z`) / DAY_MS);
+
+  let longestGap    = 0;
+  let longestStreak = dayNumbers.length ? 1 : 0;
+  let streak        = 1;
+  for (let i = 1; i < dayNumbers.length; i++) {
+    const diff = dayNumbers[i] - dayNumbers[i - 1];
+    longestGap = Math.max(longestGap, diff);
+    streak = diff === 1 ? streak + 1 : 1;
+    longestStreak = Math.max(longestStreak, streak);
+  }
+
+  const weekdayCounts = Array(7).fill(0);
+  for (const film of yearFilms) {
+    weekdayCounts[new Date(`${film.date}T00:00:00Z`).getUTCDay()]++;
+  }
+
+  // Ties resolve to the earliest month, or the first weekday (Sunday first)
+  const busiest = (counts, labels) => {
+    const count = Math.max(...counts);
+    return count > 0 ? { label: labels[counts.indexOf(count)], count } : null;
+  };
+
+  return {
+    longest_gap_days:    longestGap,
+    longest_streak_days: longestStreak,
+    busiest_month:       busiest(monthlyCounts, MONTH_LABELS),
+    busiest_weekday:     busiest(weekdayCounts, WEEKDAY_LABELS),
+  };
+}
+
 function buildOutput(allFilms, now) {
   const currentYear   = now.getUTCFullYear();
   const monthlyCounts = Array(12).fill(0);
@@ -208,6 +246,7 @@ function buildOutput(allFilms, now) {
     total_year:   totalYear,
     max_monthly:  maxMonthly,
     months,
+    records:      buildRecords(yearFilms, monthlyCounts),
     recent_films: recentFilms,
     updated_at:   now.toISOString(),
   };
