@@ -64,6 +64,18 @@
       "height_pct": 75
     }
   ],
+  "records": {
+    "longest_gap_days": 26,
+    "longest_streak_days": 2,
+    "busiest_month": {
+      "label": "Jan",
+      "count": 8
+    },
+    "busiest_weekday": {
+      "label": "Saturday",
+      "count": 11
+    }
+  },
   "recent_films": [
     {
       "title": "Perfume: The Story of a Murderer",
@@ -86,5 +98,5 @@
       "rating": ""
     }
   ],
-  "updated_at": "2026-12-18T16:19:44.623Z"
+  "updated_at": "2026-12-18T17:40:18.440Z"
 }
