@@ -29,6 +29,7 @@ if (fs.existsSync(envFile)) {
 // ─── Configuration ────────────────────────────────────────────────────────────
 const USERNAME    = process.env.LETTERBOXD_USERNAME;
 const OUTPUT_FILE = path.join(__dirname, 'letterboxd.json');
+const HISTORY_FILE = path.join(__dirname, 'letterboxd-history.json');
 const RECENT_COUNT = 5;
 const MONTH_LABELS = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -101,27 +102,18 @@ function validateUsername(username) {
   }
 }
 
-// ─── Main ─────────────────────────────────────────────────────────────────────
-async function main() {
-  if (!USERNAME) {
-    console.error(
-      'Error: LETTERBOXD_USERNAME is not set.\n' +
-      'Add it to a .env file or set it as an environment variable.'
-    );
-    process.exit(1);
+function validDate(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const parsed = new Date(`${date}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+}
+
+function parseFeed(xml) {
+  if (!/<rss(?:\s|>)/i.test(xml) || !/<\/rss\s*>/i.test(xml)) {
+    throw new Error('Invalid RSS feed');
   }
-
-  // Validate before embedding the username in a URL
-  validateUsername(USERNAME);
-
-  const feedUrl = `https://letterboxd.com/${USERNAME}/rss/`;
-  console.log(`Fetching ${feedUrl} …`);
-
-  const xml = await httpGet(feedUrl);
-
-  // ── Parse <item> blocks from the RSS feed ──────────────────────────────────
   const itemRe = /<item>([\s\S]*?)<\/item>/gi;
-  const allFilms = [];
+  const films = [];
   let m;
 
   while ((m = itemRe.exec(xml)) !== null) {
@@ -131,6 +123,7 @@ async function main() {
     const watchedDate = xmlText(block, 'letterboxd:watchedDate');
     if (!watchedDate) continue;
 
+    const id = xmlText(block, 'guid');
     // Prefer the dedicated namespace fields; fall back to parsing <title>
     const title =
       xmlText(block, 'letterboxd:filmTitle') ||
@@ -141,18 +134,55 @@ async function main() {
     const ratingRaw = xmlText(block, 'letterboxd:memberRating');
     const rating = toStars(ratingRaw);
 
-    allFilms.push({ title, rating, date: watchedDate });
+    if (!id || !title || !validDate(watchedDate)) {
+      throw new Error('RSS diary entry is missing a valid GUID, title or watched date');
+    }
+    films.push({ id, title, rating, date: watchedDate });
   }
+  return films;
+}
 
-  // ── Filter to current year and bucket by month ─────────────────────────────
-  const currentYear   = new Date().getFullYear();
+function mergeFilms(previous, incoming) {
+  const films = new Map();
+  for (const film of incoming) {
+    if (films.has(film.id)) throw new Error(`Duplicate RSS GUID: ${film.id}`);
+    films.set(film.id, film);
+  }
+  for (const film of previous) {
+    if (!films.has(film.id)) films.set(film.id, film);
+  }
+  return [...films.values()].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function readHistory(filename, username) {
+  if (!fs.existsSync(filename)) return [];
+  const history = JSON.parse(fs.readFileSync(filename, 'utf8'));
+  if (!history || typeof history.username !== 'string' ||
+      history.username.toLowerCase() !== username.toLowerCase() ||
+      !Array.isArray(history.films)) {
+    throw new Error('History file is invalid or belongs to a different username');
+  }
+  const ids = new Set();
+  for (const film of history.films) {
+    if (!film || typeof film.id !== 'string' || !film.id ||
+        typeof film.title !== 'string' || !film.title ||
+        typeof film.rating !== 'string' || typeof film.date !== 'string' ||
+        !validDate(film.date) || ids.has(film.id)) {
+      throw new Error('History file contains an invalid or duplicate diary entry');
+    }
+    ids.add(film.id);
+  }
+  return history.films;
+}
+
+function buildOutput(allFilms, now) {
+  const currentYear   = now.getUTCFullYear();
   const monthlyCounts = Array(12).fill(0);
   const yearFilms     = [];
 
   for (const film of allFilms) {
-    // Append time component so Date parses as UTC, not local midnight
     const d = new Date(`${film.date}T00:00:00Z`);
-    if (d.getFullYear() !== currentYear) continue;
+    if (d.getUTCFullYear() !== currentYear) continue;
     monthlyCounts[d.getUTCMonth()]++;
     yearFilms.push(film);
   }
@@ -173,21 +203,46 @@ async function main() {
     height_pct: Math.round((monthlyCounts[i] / maxMonthly) * 100),
   }));
 
-  const output = {
+  return {
     year:         currentYear,
     total_year:   totalYear,
     max_monthly:  maxMonthly,
     months,
     recent_films: recentFilms,
-    updated_at:   new Date().toISOString(),
+    updated_at:   now.toISOString(),
   };
-
-  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2), 'utf8');
-  console.log(`Written → ${OUTPUT_FILE}`);
-  console.log(`${currentYear}: ${totalYear} film(s) logged.`);
 }
 
-main().catch(err => {
-  console.error(err.message);
-  process.exit(1);
-});
+// ─── Main ─────────────────────────────────────────────────────────────────────
+async function main() {
+  if (!USERNAME) {
+    throw new Error(
+      'LETTERBOXD_USERNAME is not set.\n' +
+      'Add it to a .env file or set it as an environment variable.'
+    );
+  }
+
+  validateUsername(USERNAME);
+  const previous = readHistory(HISTORY_FILE, USERNAME);
+  const feedUrl = `https://letterboxd.com/${USERNAME}/rss/`;
+  console.log(`Fetching ${feedUrl} …`);
+
+  const xml = await httpGet(feedUrl);
+  const films = mergeFilms(previous, parseFeed(xml));
+  const output = buildOutput(films, new Date());
+
+  fs.writeFileSync(HISTORY_FILE, JSON.stringify({ username: USERNAME, films }, null, 2), 'utf8');
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2), 'utf8');
+  console.log(`Written → ${HISTORY_FILE}`);
+  console.log(`Written → ${OUTPUT_FILE}`);
+  console.log(`${output.year}: ${output.total_year} film(s) logged.`);
+}
+
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err.message);
+    process.exit(1);
+  });
+}
+
+module.exports = { buildOutput, mergeFilms, parseFeed, readHistory };
