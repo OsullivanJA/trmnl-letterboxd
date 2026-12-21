@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "total_year": 52,
+  "total_year": 53,
   "max_monthly": 8,
   "months": [
     {
@@ -60,8 +60,8 @@
     },
     {
       "label": "Dec",
-      "count": 6,
-      "height_pct": 75
+      "count": 7,
+      "height_pct": 88
     }
   ],
   "records": {
@@ -78,6 +78,10 @@
   },
   "recent_films": [
     {
+      "title": "Avengers: Doomsday",
+      "rating": ""
+    },
+    {
       "title": "Perfume: The Story of a Murderer",
       "rating": ""
     },
@@ -92,11 +96,7 @@
     {
       "title": "Lake Mungo",
       "rating": ""
-    },
-    {
-      "title": "Arrival",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-20T11:39:45.906Z"
+  "updated_at": "2026-12-21T14:16:14.785Z"
 }
