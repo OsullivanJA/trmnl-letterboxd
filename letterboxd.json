@@ -1,66 +1,66 @@
 {
   "year": 2026,
-  "total_year": 54,
-  "max_monthly": 8,
+  "total_year": 55,
+  "max_monthly": 9,
   "months": [
     {
       "label": "Jan",
       "count": 8,
-      "height_pct": 100
+      "height_pct": 89
     },
     {
       "label": "Feb",
       "count": 4,
-      "height_pct": 50
+      "height_pct": 44
     },
     {
       "label": "Mar",
       "count": 5,
-      "height_pct": 63
+      "height_pct": 56
     },
     {
       "label": "Apr",
       "count": 5,
-      "height_pct": 63
+      "height_pct": 56
     },
     {
       "label": "May",
       "count": 7,
-      "height_pct": 88
+      "height_pct": 78
     },
     {
       "label": "Jun",
       "count": 5,
-      "height_pct": 63
+      "height_pct": 56
     },
     {
       "label": "Jul",
       "count": 3,
-      "height_pct": 38
+      "height_pct": 33
     },
     {
       "label": "Aug",
       "count": 2,
-      "height_pct": 25
+      "height_pct": 22
     },
     {
       "label": "Sep",
       "count": 1,
-      "height_pct": 13
+      "height_pct": 11
     },
     {
       "label": "Oct",
       "count": 3,
-      "height_pct": 38
+      "height_pct": 33
     },
     {
       "label": "Nov",
       "count": 3,
-      "height_pct": 38
+      "height_pct": 33
     },
     {
       "label": "Dec",
-      "count": 8,
+      "count": 9,
       "height_pct": 100
     }
   ],
@@ -68,8 +68,8 @@
     "longest_gap_days": 26,
     "longest_streak_days": 2,
     "busiest_month": {
-      "label": "Jan",
-      "count": 8
+      "label": "Dec",
+      "count": 9
     },
     "busiest_weekday": {
       "label": "Saturday",
@@ -77,6 +77,10 @@
     }
   },
   "recent_films": [
+    {
+      "title": "Speak No Evil",
+      "rating": ""
+    },
     {
       "title": "Interstellar",
       "rating": ""
@@ -92,11 +96,7 @@
     {
       "title": "Super Troopers 3",
       "rating": ""
-    },
-    {
-      "title": "Lars and the Real Girl",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-28T15:37:33.413Z"
+  "updated_at": "2026-12-29T14:34:52.452Z"
 }
