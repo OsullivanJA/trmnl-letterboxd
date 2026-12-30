@@ -2,6 +2,12 @@
   "username": "osullivanja",
   "films": [
     {
+      "id": "letterboxd-watch-1666152090",
+      "title": "Slither",
+      "rating": "",
+      "date": "2026-12-29"
+    },
+    {
       "id": "letterboxd-watch-1662706208",
       "title": "Speak No Evil",
       "rating": "",

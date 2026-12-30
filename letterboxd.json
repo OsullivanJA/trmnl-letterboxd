@@ -1,66 +1,66 @@
 {
   "year": 2026,
-  "total_year": 55,
-  "max_monthly": 9,
+  "total_year": 56,
+  "max_monthly": 10,
   "months": [
     {
       "label": "Jan",
       "count": 8,
-      "height_pct": 89
+      "height_pct": 80
     },
     {
       "label": "Feb",
       "count": 4,
-      "height_pct": 44
+      "height_pct": 40
     },
     {
       "label": "Mar",
       "count": 5,
-      "height_pct": 56
+      "height_pct": 50
     },
     {
       "label": "Apr",
       "count": 5,
-      "height_pct": 56
+      "height_pct": 50
     },
     {
       "label": "May",
       "count": 7,
-      "height_pct": 78
+      "height_pct": 70
     },
     {
       "label": "Jun",
       "count": 5,
-      "height_pct": 56
+      "height_pct": 50
     },
     {
       "label": "Jul",
       "count": 3,
-      "height_pct": 33
+      "height_pct": 30
     },
     {
       "label": "Aug",
       "count": 2,
-      "height_pct": 22
+      "height_pct": 20
     },
     {
       "label": "Sep",
       "count": 1,
-      "height_pct": 11
+      "height_pct": 10
     },
     {
       "label": "Oct",
       "count": 3,
-      "height_pct": 33
+      "height_pct": 30
     },
     {
       "label": "Nov",
       "count": 3,
-      "height_pct": 33
+      "height_pct": 30
     },
     {
       "label": "Dec",
-      "count": 9,
+      "count": 10,
       "height_pct": 100
     }
   ],
@@ -69,7 +69,7 @@
     "longest_streak_days": 2,
     "busiest_month": {
       "label": "Dec",
-      "count": 9
+      "count": 10
     },
     "busiest_weekday": {
       "label": "Saturday",
@@ -77,6 +77,10 @@
     }
   },
   "recent_films": [
+    {
+      "title": "Slither",
+      "rating": ""
+    },
     {
       "title": "Speak No Evil",
       "rating": ""
@@ -92,11 +96,7 @@
     {
       "title": "Perfume: The Story of a Murderer",
       "rating": ""
-    },
-    {
-      "title": "Super Troopers 3",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-29T14:34:52.452Z"
+  "updated_at": "2026-12-30T13:41:02.233Z"
 }
