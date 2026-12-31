@@ -1,75 +1,75 @@
 {
   "year": 2026,
-  "total_year": 56,
-  "max_monthly": 10,
+  "total_year": 57,
+  "max_monthly": 11,
   "months": [
     {
       "label": "Jan",
       "count": 8,
-      "height_pct": 80
+      "height_pct": 73
     },
     {
       "label": "Feb",
       "count": 4,
-      "height_pct": 40
+      "height_pct": 36
     },
     {
       "label": "Mar",
       "count": 5,
-      "height_pct": 50
+      "height_pct": 45
     },
     {
       "label": "Apr",
       "count": 5,
-      "height_pct": 50
+      "height_pct": 45
     },
     {
       "label": "May",
       "count": 7,
-      "height_pct": 70
+      "height_pct": 64
     },
     {
       "label": "Jun",
       "count": 5,
-      "height_pct": 50
+      "height_pct": 45
     },
     {
       "label": "Jul",
       "count": 3,
-      "height_pct": 30
+      "height_pct": 27
     },
     {
       "label": "Aug",
       "count": 2,
-      "height_pct": 20
+      "height_pct": 18
     },
     {
       "label": "Sep",
       "count": 1,
-      "height_pct": 10
+      "height_pct": 9
     },
     {
       "label": "Oct",
       "count": 3,
-      "height_pct": 30
+      "height_pct": 27
     },
     {
       "label": "Nov",
       "count": 3,
-      "height_pct": 30
+      "height_pct": 27
     },
     {
       "label": "Dec",
-      "count": 10,
+      "count": 11,
       "height_pct": 100
     }
   ],
   "records": {
     "longest_gap_days": 26,
-    "longest_streak_days": 2,
+    "longest_streak_days": 3,
     "busiest_month": {
       "label": "Dec",
-      "count": 10
+      "count": 11
     },
     "busiest_weekday": {
       "label": "Saturday",
@@ -77,6 +77,10 @@
     }
   },
   "recent_films": [
+    {
+      "title": "Novocaine",
+      "rating": ""
+    },
     {
       "title": "Slither",
       "rating": ""
@@ -92,11 +96,7 @@
     {
       "title": "Avengers: Doomsday",
       "rating": ""
-    },
-    {
-      "title": "Perfume: The Story of a Murderer",
-      "rating": ""
     }
   ],
-  "updated_at": "2026-12-30T13:41:02.233Z"
+  "updated_at": "2026-12-31T13:54:37.207Z"
 }
