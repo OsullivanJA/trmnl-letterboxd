@@ -1,102 +1,75 @@
 {
-  "year": 2026,
-  "total_year": 57,
-  "max_monthly": 11,
+  "year": 2027,
+  "total_year": 0,
+  "max_monthly": 1,
   "months": [
     {
       "label": "Jan",
-      "count": 8,
-      "height_pct": 73
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Feb",
-      "count": 4,
-      "height_pct": 36
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Mar",
-      "count": 5,
-      "height_pct": 45
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Apr",
-      "count": 5,
-      "height_pct": 45
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "May",
-      "count": 7,
-      "height_pct": 64
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Jun",
-      "count": 5,
-      "height_pct": 45
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Jul",
-      "count": 3,
-      "height_pct": 27
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Aug",
-      "count": 2,
-      "height_pct": 18
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Sep",
-      "count": 1,
-      "height_pct": 9
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Oct",
-      "count": 3,
-      "height_pct": 27
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Nov",
-      "count": 3,
-      "height_pct": 27
+      "count": 0,
+      "height_pct": 0
     },
     {
       "label": "Dec",
-      "count": 11,
-      "height_pct": 100
+      "count": 0,
+      "height_pct": 0
     }
   ],
   "records": {
-    "longest_gap_days": 26,
-    "longest_streak_days": 3,
-    "busiest_month": {
-      "label": "Dec",
-      "count": 11
-    },
-    "busiest_weekday": {
-      "label": "Saturday",
-      "count": 11
-    }
+    "longest_gap_days": 0,
+    "longest_streak_days": 0,
+    "busiest_month": null,
+    "busiest_weekday": null
   },
-  "recent_films": [
-    {
-      "title": "Novocaine",
-      "rating": ""
-    },
-    {
-      "title": "Slither",
-      "rating": ""
-    },
-    {
-      "title": "Speak No Evil",
-      "rating": ""
-    },
-    {
-      "title": "Interstellar",
-      "rating": ""
-    },
-    {
-      "title": "Avengers: Doomsday",
-      "rating": ""
-    }
-  ],
-  "updated_at": "2026-12-31T13:54:37.207Z"
+  "recent_films": [],
+  "updated_at": "2027-01-01T14:30:42.577Z"
 }
